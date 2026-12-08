@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/Source/">
+    <Project Path="Source/AppLocker.Core/AppLocker.Core.csproj" />
+    <Project Path="Source/AppLocker.Dashboard/AppLocker.Dashboard.csproj" />
+    <Project Path="Source/AppLocker.Data/AppLocker.Data.csproj" />
+    <Project Path="Source/AppLocker.Service/AppLocker.Service.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/AppLocker.Core.Tests/AppLocker.Core.Tests.csproj" />
+    <Project Path="Tests/AppLocker.Data.Tests/AppLocker.Data.Tests.csproj" />
+  </Folder>
+</Solution>
