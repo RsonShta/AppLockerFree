@@ -489,3 +489,8 @@ $RECYCLE.BIN/
 *.alk.bak
 *.alkvault
 
+
+# Keep our own Backup source folders (the default rules ignore folders named Backup)
+!Source/AppLocker.Core/Backup/
+!Tests/AppLocker.Core.Tests/Backup/
+
