@@ -57,6 +57,25 @@ public sealed class VaultSession : IDisposable
         }
     }
 
+    
+    /// <summary>
+    /// Counts as activity without reading the key, so the session does not idle out
+    /// while files are still unlocked. Does nothing if the session is already locked.
+    /// </summary>
+    public void KeepAlive()
+    {
+        lock (_sync)
+        {
+            LockIfIdle();
+
+            if (_key is not null)
+            {
+                _lastActivity = _time.GetUtcNow();
+            }
+        }
+    }
+
+
     public void Lock()
     {
         lock (_sync)
