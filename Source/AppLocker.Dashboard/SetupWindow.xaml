@@ -1,0 +1,102 @@
+<Window x:Class="AppLocker.Dashboard.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AppLocker setup"
+        Width="560"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="28">
+
+        <StackPanel x:Name="PasswordPanel">
+            <TextBlock FontSize="22" FontWeight="SemiBold" Text="Create your master password" />
+            <TextBlock Margin="0,12,0,0"
+                       TextWrapping="Wrap"
+                       Text="This one password protects everything in AppLocker. If you forget it, only the recovery key can get your files back. Nobody can reset it for you." />
+
+            <TextBlock Margin="0,20,0,4" Text="Master password" />
+            <PasswordBox x:Name="PasswordBox1" PasswordChanged="OnPasswordChanged" />
+
+            <TextBlock Margin="0,12,0,4" Text="Repeat password" />
+            <PasswordBox x:Name="PasswordBox2" PasswordChanged="OnPasswordChanged" />
+
+            <TextBlock x:Name="PolicyText"
+                       Margin="0,12,0,0"
+                       MinHeight="20"
+                       Foreground="Firebrick"
+                       TextWrapping="Wrap" />
+
+            <StackPanel Margin="0,16,0,0" Orientation="Horizontal">
+                <Button x:Name="CreateButton"
+                        Padding="18,6"
+                        IsDefault="True"
+                        IsEnabled="False"
+                        Content="Create vault"
+                        Click="OnCreateClick" />
+                <Button x:Name="RestoreButton"
+                        Margin="12,0,0,0"
+                        Padding="18,6"
+                        Content="I already have a vault backup..."
+                        Click="OnRestoreClick" />
+            </StackPanel>
+
+            <TextBlock x:Name="BusyText" Margin="0,12,0,0" Foreground="Gray" />
+        </StackPanel>
+
+        <StackPanel x:Name="RecoveryPanel" Visibility="Collapsed">
+            <TextBlock FontSize="22" FontWeight="SemiBold" Text="Save your recovery key" />
+            <TextBlock Margin="0,12,0,0"
+                       TextWrapping="Wrap"
+                       Text="This key is the only way back if you forget your password. It is shown once and never stored. Write it down and keep it somewhere safe, away from this computer." />
+
+            <TextBox x:Name="RecoveryKeyBox"
+                     Margin="0,16,0,0"
+                     Padding="10"
+                     IsReadOnly="True"
+                     TextWrapping="Wrap"
+                     FontFamily="Consolas"
+                     FontSize="16" />
+
+            <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                <Button Padding="14,4" Content="Copy" Click="OnCopyClick" />
+                <TextBlock Width="380"
+                           Margin="12,0,0,0"
+                           VerticalAlignment="Center"
+                           Foreground="Gray"
+                           TextWrapping="Wrap"
+                           Text="Windows may keep copied text in its clipboard history (Win+V). Paste it into a password manager, then clear the history." />
+            </StackPanel>
+
+            <TextBlock Margin="0,24,0,0" FontSize="16" FontWeight="SemiBold" Text="Save a vault backup" />
+            <TextBlock Margin="0,6,0,0"
+                       TextWrapping="Wrap"
+                       Text="If this computer's database is lost, the backup lets you open your files again. Save it on a USB stick or a cloud drive, not only on this PC. It holds no password, but anyone who has it can try to guess your password, so keep it private." />
+            <Button Margin="0,10,0,0"
+                    HorizontalAlignment="Left"
+                    Padding="14,4"
+                    Content="Save vault backup..."
+                    Click="OnSaveBackupClick" />
+            <TextBlock x:Name="BackupStatusText" Margin="0,6,0,0" TextWrapping="Wrap" />
+
+            <CheckBox x:Name="WroteDownCheck"
+                      Margin="0,20,0,0"
+                      Content="I saved the recovery key in a safe place"
+                      Checked="OnConfirmChanged"
+                      Unchecked="OnConfirmChanged" />
+
+            <TextBlock x:Name="ProblemText"
+                       Margin="0,8,0,0"
+                       Foreground="Firebrick"
+                       TextWrapping="Wrap" />
+
+            <Button x:Name="ContinueButton"
+                    Margin="0,16,0,0"
+                    HorizontalAlignment="Left"
+                    Padding="18,6"
+                    IsEnabled="False"
+                    Content="Continue"
+                    Click="OnContinueClick" />
+        </StackPanel>
+
+    </Grid>
+</Window>

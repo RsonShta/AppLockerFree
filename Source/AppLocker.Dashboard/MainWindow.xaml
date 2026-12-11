@@ -5,10 +5,9 @@
         Width="900"
         Height="600"
         WindowStartupLocation="CenterScreen">
-    <Grid>
-        <TextBlock HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   FontSize="20"
-                   Text="AppLocker window works. Nothing is protected yet." />
-    </Grid>
+    <StackPanel Margin="32" VerticalAlignment="Center">
+        <TextBlock FontSize="28" FontWeight="SemiBold" Text="AppLocker" />
+        <TextBlock x:Name="StatusText" Margin="0,16,0,0" FontSize="18" Text="Checking the vault..." />
+        <TextBlock x:Name="PathText" Margin="0,16,0,0" FontSize="13" Foreground="Gray" TextWrapping="Wrap" />
+    </StackPanel>
 </Window>
