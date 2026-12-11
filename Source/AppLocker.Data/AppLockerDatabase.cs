@@ -29,7 +29,9 @@ public static class AppLockerDatabase
         {
             DataSource = databasePath,
             Mode = SqliteOpenMode.ReadWriteCreate,
-            Pooling = false // no hidden open connections keeping the file locked
+            Pooling = false, // no hidden open connections keeping the file locked
+            ForeignKeys = true // the database refuses records that point to a missing item
+            
         }.ToString();
 
         return new DbContextOptionsBuilder<AppLockerDbContext>()

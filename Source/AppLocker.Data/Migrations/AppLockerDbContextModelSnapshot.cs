@@ -59,6 +59,59 @@ namespace AppLocker.Data.Migrations
                             t.HasCheckConstraint("CK_UserCredentials_SingleRow", "Id = 1");
                         });
                 });
+
+            modelBuilder.Entity("AppLocker.Data.Items.ProtectedItemRow", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTimeOffset>("AddedUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsFolder")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .UseCollation("NOCASE");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Path")
+                        .IsUnique();
+
+                    b.ToTable("ProtectedItems", (string)null);
+                });
+
+            modelBuilder.Entity("AppLocker.Data.Items.UnlockedFileRow", b =>
+                {
+                    b.Property<string>("PlainPath")
+                        .HasColumnType("TEXT")
+                        .UseCollation("NOCASE");
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTimeOffset>("UnlockedUtc")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("PlainPath");
+
+                    b.HasIndex("ItemId");
+
+                    b.ToTable("UnlockedFiles", (string)null);
+                });
+
+            modelBuilder.Entity("AppLocker.Data.Items.UnlockedFileRow", b =>
+                {
+                    b.HasOne("AppLocker.Data.Items.ProtectedItemRow", null)
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
 #pragma warning restore 612, 618
         }
     }
